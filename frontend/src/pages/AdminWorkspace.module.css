@@ -40,10 +40,12 @@
   gap: 15px;
   padding: 22px;
   border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--panel);
+  border-radius: 5px;
+  background: linear-gradient(145deg,#102421,#0b1a18);
   position: relative;
+  transition:transform .2s ease,border-color .2s ease,background .2s ease;
 }
+.stats > a:hover { transform:translateY(-3px); border-color:#54e4ce55; background:#112b26; }
 .stats svg {
   font-size: 20px;
   color: var(--mint);
@@ -63,10 +65,10 @@
   font-size: 16px;
 }
 .panel {
-  padding: 25px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--panel);
+  padding: 24px;
+  border: 1px solid #6adfca20;
+  border-radius: 5px;
+  background: linear-gradient(145deg,#0e211f,#0a1917);
   min-width: 0;
 }
 .panel h3 {

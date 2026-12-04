@@ -52,7 +52,7 @@ export default function AppLayout({ preview = false, admin = false }) {
             <FiX />
           </button>
         </div>
-        <span className={s.label}>YOUR WORKSPACE</span>
+        <span className={s.label}>{admin ? "CONTROL ROOM" : "YOUR WORKSPACE"}</span>
         <nav>
           {(admin ? adminLinks : links).map(([to, label, Icon]) => (
             <NavLink
@@ -83,7 +83,7 @@ export default function AppLayout({ preview = false, admin = false }) {
               className={s.logout}
               onClick={() => {
                 (admin ? adminSession : session).clear();
-                navigate(admin ? "/admin/login" : "/login");
+                navigate(admin ? "/auth/admin/login" : "/login");
               }}
             >
               <FiLogOut /> Log out
@@ -98,7 +98,7 @@ export default function AppLayout({ preview = false, admin = false }) {
           onClick={() => setOpen(false)}
         />
       )}
-      <div className={s.body}>
+      <div className={`${s.body} ${admin ? s.adminBody : ""}`}>
         <header className={s.topbar}>
           <button
             className={s.menu}
@@ -107,10 +107,7 @@ export default function AppLayout({ preview = false, admin = false }) {
           >
             <FiMenu />
           </button>
-          <span>
-            Workspace <span>/</span>{" "}
-            {admin ? "Administration" : "Personal account"}
-          </span>
+          <span className={s.crumb}><span className={s.crumbMark}>{admin ? "OPS" : "CV"}</span>{admin ? "CAPITVANCE / ADMINISTRATION" : "CAPITVANCE / PERSONAL ACCOUNT"}</span>
           <div>
             <span className={s.dot} />
             {admin

@@ -37,7 +37,7 @@ export default function Landing() {
       <div className={s.page} inert={!ready}>
         {ready && <DemoActivityToast />}
         <div className={s.announcement}>
-          <span className={s.liveDot} /> A new perspective on investing.{" "}
+          <span className={s.liveDot} /> CAPITVANCE / YOUR DIGITAL ASSET WORKSPACE{" "}
           <Link to="/register">
             Meet your next chapter <FiArrowUpRight />
           </Link>
@@ -88,26 +88,24 @@ export default function Landing() {
             <div className={s.heroCopy}>
               <div className={s.pill}>
                 <span />
-                YOUR FUTURE. MORE POSSIBILITIES.
+                DIGITAL ASSETS, IN FULL VIEW
               </div>
               <h1>
-                A little vision.
-                <br />A bigger <span>future.</span>
+                See the
+                <br /><span>whole</span> market.
               </h1>
               <p>
-                Follow Bitcoin and crypto markets, explore trading and investment
-                plans, and see your portfolio in perspective. Your next move
-                starts with a clearer view.
+                Markets move fast. Your workspace should make every balance,
+                position, and next step easier to understand.
               </p>
               <div className={s.heroActions}>
                 <Button to="/register">
-                  Start your journey <FiArrowUpRight />
+                  Enter Capitvance <FiArrowUpRight />
                 </Button>
                 <ArrowLink to="/preview">Explore the platform</ArrowLink>
               </div>
               <div className={s.heroNote}>
-                <FiShield /> A clearer view of your investments <span>•</span>{" "}
-                All in one place
+                <FiShield /> One connected view <span>•</span> Built around you
               </div>
             </div>
             <div
@@ -147,8 +145,8 @@ export default function Landing() {
                   <FiCheck />
                 </span>
                 <div>
-                  Your next chapter starts here
-                  <small>A little progress. Every day.</small>
+                  Your market, in perspective
+                  <small>Portfolio tools in one place</small>
                 </div>
                 <FiArrowUpRight />
               </div>
