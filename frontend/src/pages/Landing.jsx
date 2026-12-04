@@ -33,10 +33,18 @@ export default function Landing() {
   const [ready, setReady] = useState(false);
   const [headlineIndex, setHeadlineIndex] = useState(0);
   const headlines = ["whole market.", "clearer signals.", "every position.", "your portfolio.", "what comes next."];
+  const [cardIndex, setCardIndex] = useState(0);
+  const heroCards = [
+    ["Your market, in perspective", "Portfolio tools in one place"],
+    ["Follow every position", "Trading activity at a glance"],
+    ["Keep balances in view", "Wallet and account, connected"],
+    ["Make your next move", "Review the details as you go"],
+  ];
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
     const timer = window.setInterval(() => setHeadlineIndex((value) => (value + 1) % headlines.length), 4200);
-    return () => window.clearInterval(timer);
+    const cardTimer = window.setInterval(() => setCardIndex((value) => (value + 1) % heroCards.length), 3600);
+    return () => { window.clearInterval(timer); window.clearInterval(cardTimer); };
   }, []);
   return (
     <>
@@ -148,13 +156,33 @@ export default function Landing() {
               <div className={s.portfolio}>
                 <HeroMarketCard />
               </div>
+              <div className={s.ufoCard} aria-label="Capitvance orbital trading signal illustration">
+                <svg viewBox="0 0 220 190" role="img" aria-label="A luminous trading saucer projecting a market signal">
+                  <defs>
+                    <linearGradient id="ufoHull" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#d7ff91"/><stop offset=".55" stopColor="#59e8d0"/><stop offset="1" stopColor="#207c72"/></linearGradient>
+                    <radialGradient id="ufoBeam"><stop stopColor="#c8ff72" stopOpacity=".35"/><stop offset="1" stopColor="#54e4ce" stopOpacity="0"/></radialGradient>
+                  </defs>
+                  <ellipse cx="110" cy="163" rx="96" ry="12" fill="none" stroke="#54e4ce" strokeOpacity=".55"/>
+                  <path d="m73 91-36 67h146l-36-67" fill="url(#ufoBeam)"/>
+                  <ellipse cx="110" cy="88" rx="76" ry="25" fill="url(#ufoHull)"/>
+                  <path d="M66 83c5-23 20-40 44-40s39 17 44 40" fill="#a4ffe8" fillOpacity=".32" stroke="#c8ff72" strokeWidth="2"/>
+                  <ellipse cx="110" cy="88" rx="76" ry="25" fill="none" stroke="#e2ffb2" strokeOpacity=".8"/>
+                  <path d="M57 89q53 20 106 0" fill="none" stroke="#0b3b34" strokeOpacity=".7" strokeWidth="3"/>
+                  <circle cx="67" cy="90" r="4" fill="#f5ffe7"/><circle cx="110" cy="101" r="4" fill="#f5ffe7"/><circle cx="153" cy="90" r="4" fill="#f5ffe7"/>
+                  <path d="M25 33h20m-10-10v20M181 45h16m-8-8v16" stroke="#c8ff72" strokeOpacity=".8" strokeLinecap="round"/>
+                  <path d="M18 142c22-20 32-4 50-20s35-10 49-1 25 7 39-8 27-11 47 1" fill="none" stroke="#c8ff72" strokeWidth="2"/>
+                </svg>
+                <span>MARKET SIGNAL / 01</span>
+              </div>
               <div className={s.floatingCard}>
                 <span className={s.check}>
                   <FiCheck />
                 </span>
-                <div>
-                  Your market, in perspective
-                  <small>Portfolio tools in one place</small>
+                <div className={s.cardMessageViewport} aria-live="polite">
+                  <div key={cardIndex} className={s.cardMessage}>
+                    {heroCards[cardIndex][0]}
+                    <small>{heroCards[cardIndex][1]}</small>
+                  </div>
                 </div>
                 <FiArrowUpRight />
               </div>
@@ -170,10 +198,7 @@ export default function Landing() {
                   <br />Less guesswork.
                 </h2>
               </div>
-              <p>
-                From account setup to every submitted request,
-                <br />your workspace keeps the important details together.
-              </p>
+              <p>Account controls, wallet activity, and portfolio records.</p>
             </div>
             <div className={s.confidenceCards}>
               <article>

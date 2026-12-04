@@ -223,6 +223,12 @@
   backdrop-filter: blur(20px);
   position: relative;
 }
+.ufoCard { position:absolute; width:190px; right:-2%; top:8%; z-index:3; filter:drop-shadow(0 20px 32px #0008); animation:ufoFloat 6s ease-in-out infinite; }
+.ufoCard svg { display:block; width:100%; overflow:visible; }
+.ufoCard > span { display:block; margin-top:-4px; color:#b1d0c3; text-align:center; font:8px var(--mono); letter-spacing:1.5px; }
+@keyframes ufoFloat { 0%,100% { transform:translateY(0) rotate(2deg); } 50% { transform:translateY(-13px) rotate(-2deg); } }
+@media (max-width:760px) { .ufoCard { width:135px; right:1%; top:2%; } }
+@media (prefers-reduced-motion:reduce) { .ufoCard { animation:none; } }
 .floatBtc,
 .floatEth {
   position: absolute;
@@ -275,6 +281,11 @@
   font-size: 8px;
   margin-top: 5px;
 }
+.cardMessageViewport { display:block; overflow:hidden; min-width:180px; height:30px; }
+.cardMessage { animation:cardRoll .65s cubic-bezier(.2,.8,.2,1) both; white-space:nowrap; }
+.cardMessage small { margin-top:4px; }
+@keyframes cardRoll { from { opacity:0; transform:translateY(24px); filter:blur(5px); } to { opacity:1; transform:translateY(0); filter:blur(0); } }
+@media (prefers-reduced-motion:reduce) { .cardMessage { animation:none; } }
 .floatingCard > svg {
   color: var(--mint);
 }

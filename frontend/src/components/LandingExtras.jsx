@@ -45,7 +45,7 @@ const routes = [
 export function TradingRoutes() {
   const [selected, setSelected] = useState(0);
   const route = routes[selected];
-  return <section className={s.section} id="trading"><div className={s.sectionHeading}><div><span className={s.eyebrow}>YOUR MARKET ROUTER</span><h2>More than one way<br />to make your next move.</h2></div><p>Find the tools that fit your approach.<br />Understand the details before you begin.</p></div>
+  return <section className={s.section} id="trading"><div className={s.sectionHeading}><div><span className={s.eyebrow}>YOUR MARKET ROUTER</span><h2>More than one way<br />to make your next move.</h2></div><p>Trading and copy tools, together.</p></div>
     <div className={s.routePanel}><div className={s.routeTabs} aria-label="Trading approaches">{routes.map((r, i) => <button key={r.name} aria-pressed={selected === i} onClick={() => setSelected(i)}>{r.name}<FiArrowUpRight /></button>)}</div><div className={s.routeBody}><div><span className={s.eyebrow}>{route.tag}</span><h3>{route.title}</h3><p>{route.text}</p><ul>{route.points.map(p => <li key={p}>{p}</li>)}</ul><Button to={route.to}>{route.action}<FiArrowUpRight /></Button></div><div className={s.routeDiagram}><span className={s.diagramLabel}>A LITTLE CLARITY AT EVERY STEP</span>{route.steps.map((step, i) => <div key={step}><span>0{i + 1}</span><strong>{step}</strong><FiArrowRight /></div>)}<small>Explore → review → decide</small></div></div></div>
   </section>;
 }
