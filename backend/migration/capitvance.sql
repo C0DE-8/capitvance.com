@@ -305,7 +305,6 @@ CREATE TABLE `user_miners` (
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   PRIMARY KEY (`id`), KEY `user_miners_user_idx` (`user_id`,`id`), KEY `user_miners_status_idx` (`status`,`last_accrued_at`),
-  CONSTRAINT `user_miners_user_fk` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
   CONSTRAINT `user_miners_level_fk` FOREIGN KEY (`level_id`) REFERENCES `mining_levels` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -320,7 +319,6 @@ CREATE TABLE `mining_transactions` (
   `note` varchar(500) DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`id`), KEY `mining_transactions_user_idx` (`user_id`,`id`), KEY `mining_transactions_miner_idx` (`miner_id`,`id`),
-  CONSTRAINT `mining_transactions_user_fk` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
   CONSTRAINT `mining_transactions_miner_fk` FOREIGN KEY (`miner_id`) REFERENCES `user_miners` (`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -339,8 +337,7 @@ CREATE TABLE `crypto_conversions` (
   `price_usd` decimal(28,8) NOT NULL,
   `price_source` varchar(50) NOT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
-  PRIMARY KEY (`id`), KEY `crypto_conversions_user_idx` (`user_id`,`id`),
-  CONSTRAINT `crypto_conversions_user_fk` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
+  PRIMARY KEY (`id`), KEY `crypto_conversions_user_idx` (`user_id`,`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
@@ -413,6 +410,14 @@ CREATE TABLE `users` (
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `copied_trader_id` int(10) UNSIGNED DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Add user foreign keys after the users table exists in a clean import.
+ALTER TABLE `user_miners`
+  ADD CONSTRAINT `user_miners_user_fk` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
+ALTER TABLE `mining_transactions`
+  ADD CONSTRAINT `mining_transactions_user_fk` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
+ALTER TABLE `crypto_conversions`
+  ADD CONSTRAINT `crypto_conversions_user_fk` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
 
 --
 -- Dumping data for table `users`
