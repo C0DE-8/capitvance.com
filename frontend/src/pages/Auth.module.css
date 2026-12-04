@@ -9,7 +9,7 @@
   flex-direction: column;
   justify-content: space-between;
   background:
-    radial-gradient(ellipse at 30% 65%, #344b2c66, transparent 60%), #131e16;
+    radial-gradient(ellipse at 30% 65%, #17605466, transparent 60%), linear-gradient(145deg,#0c211d,#071411);
   border-right: 1px solid var(--line);
   overflow: hidden;
 }
@@ -44,7 +44,7 @@
   color: var(--muted);
 }
 .art {
-  border: 1px solid #b3f6aa20;
+  border: 1px solid #54e4ce35;
   border-radius: 50%;
   width: 220px;
   height: 220px;
@@ -52,11 +52,11 @@
   place-items: center;
   color: var(--mint);
   font-size: 120px;
-  box-shadow:
-    0 0 0 35px #b3f6aa03,
-    0 0 0 70px #b3f6aa02;
+  box-shadow: 0 0 0 35px #c8ff7205,0 0 0 70px #54e4ce04,0 0 90px #54e4ce20;
+  animation: authOrbit 18s linear infinite;
   margin: 60px auto;
 }
+@keyframes authOrbit { to { transform: rotate(360deg); } }
 .page main {
   padding: 40px 8vw;
 }

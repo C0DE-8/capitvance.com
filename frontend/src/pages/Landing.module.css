@@ -1,12 +1,13 @@
 .page {
   overflow: hidden;
+  background: radial-gradient(ellipse at 72% 17%,#14554822,transparent 42rem);
 }
 .announcement {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 9px;
-  background: #18231a;
+  background: #0e2823;
   min-height: 36px;
   font-size: 10px;
   color: #b8c8b8;
@@ -33,6 +34,8 @@
   align-items: center;
   justify-content: space-between;
   padding: 26px 36px;
+  position: relative;
+  z-index: 5;
 }
 .header nav {
   display: flex;
@@ -65,6 +68,7 @@
   align-items: center;
   gap: 30px;
   min-height: 620px;
+  position: relative;
 }
 .pill {
   display: inline-flex;
@@ -199,13 +203,14 @@
   z-index: -1;
 }
 .portfolio {
-  background: linear-gradient(130deg, #1c2720f5, #121c17fa);
-  border: 1px solid #8aac7733;
-  border-radius: 15px;
+  background: linear-gradient(130deg, #14332df5, #0b1b19fa);
+  border: 1px solid #54e4ce42;
+  border-radius: 22px;
   width: 425px;
   padding: 23px 25px 0;
-  box-shadow: 0 35px 80px #0008;
-  transform: rotate(-4deg);
+  box-shadow: 0 35px 80px #0008, 0 0 80px #54e4ce10;
+  transform: rotate(-3deg);
+  backdrop-filter: blur(20px);
   position: relative;
 }
 .floatBtc,

@@ -1,18 +1,15 @@
 import { useId } from "react";
-import { FiArrowUpRight, FiAlertCircle, FiArrowRight } from "react-icons/fi";
+import { FiAlertCircle, FiArrowRight } from "react-icons/fi";
 import { Link } from "react-router-dom";
 import CustomSelect from "./CustomSelect";
 import s from "./UI.module.css";
 export function Brand() {
   return (
-    <Link to="/" className={s.brand} aria-label="Valthera Investments home">
-      <span className={s.mark}>
-        <FiArrowUpRight />
-      </span>
+    <Link to="/" className={s.brand} aria-label="Capitvance home">
+      <span className={s.mark}><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M13 47 25 17h8L21 47zm20 0 12-30h8L41 47z"/><circle cx="51" cy="49" r="3"/></svg></span>
       <span className={s.wordmark}>
-        Valthera<span className={s.light}>Investments</span>
+        capitvance<span className={s.light}>DIGITAL ASSET PLATFORM</span>
       </span>
-      <span className={s.dot}>®</span>
     </Link>
   );
 }

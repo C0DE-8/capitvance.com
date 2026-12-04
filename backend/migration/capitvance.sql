@@ -251,6 +251,98 @@ CREATE TABLE `notifications` (
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+-- Runtime settings used by withdrawal PIN configuration.
+CREATE TABLE `platform_settings` (
+  `setting_key` varchar(100) NOT NULL,
+  `setting_value` text NOT NULL,
+  `updated_by` int(10) UNSIGNED DEFAULT NULL,
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`setting_key`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+INSERT INTO `platform_settings` (`setting_key`, `setting_value`) VALUES
+('withdrawal_pin_fee', '0.00'),
+('withdrawal_pin_message', 'Contact your account manager to receive your withdrawal PIN.');
+
+CREATE TABLE `balance_adjustments` (
+  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `user_id` int(10) UNSIGNED NOT NULL,
+  `admin_id` int(10) UNSIGNED NOT NULL,
+  `balance_key` varchar(32) NOT NULL,
+  `amount` decimal(28,8) NOT NULL,
+  `before_balance` decimal(28,8) NOT NULL,
+  `after_balance` decimal(28,8) NOT NULL,
+  `reason` varchar(250) NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`), KEY `balance_adjustments_user_id_id_idx` (`user_id`, `id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `mining_levels` (
+  `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `name` varchar(100) NOT NULL,
+  `description` varchar(500) DEFAULT NULL,
+  `power_watts` int(10) UNSIGNED NOT NULL,
+  `price` decimal(24,2) NOT NULL,
+  `hourly_earning` decimal(24,4) NOT NULL,
+  `battery_hours` int(10) UNSIGNED NOT NULL,
+  `battery_price` decimal(24,2) NOT NULL,
+  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `sort_order` tinyint(3) UNSIGNED NOT NULL DEFAULT 1,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`id`), UNIQUE KEY `mining_levels_name_uq` (`name`), KEY `mining_levels_active_idx` (`is_active`,`sort_order`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `user_miners` (
+  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `user_id` int(10) UNSIGNED NOT NULL,
+  `level_id` int(10) UNSIGNED NOT NULL,
+  `status` enum('stopped','running','depleted') NOT NULL DEFAULT 'stopped',
+  `battery_seconds_remaining` int(10) UNSIGNED NOT NULL DEFAULT 0,
+  `last_accrued_at` datetime DEFAULT NULL,
+  `started_at` datetime DEFAULT NULL,
+  `stopped_at` datetime DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`id`), KEY `user_miners_user_idx` (`user_id`,`id`), KEY `user_miners_status_idx` (`status`,`last_accrued_at`),
+  CONSTRAINT `user_miners_user_fk` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `user_miners_level_fk` FOREIGN KEY (`level_id`) REFERENCES `mining_levels` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `mining_transactions` (
+  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `user_id` int(10) UNSIGNED NOT NULL,
+  `miner_id` bigint(20) UNSIGNED DEFAULT NULL,
+  `type` enum('equipment_purchase','battery_purchase','earning','transfer') NOT NULL,
+  `amount` decimal(24,4) NOT NULL,
+  `mining_balance_after` decimal(24,2) NOT NULL,
+  `account_balance_key` enum('main_balance','profit_balance','investment_balance') DEFAULT NULL,
+  `note` varchar(500) DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`), KEY `mining_transactions_user_idx` (`user_id`,`id`), KEY `mining_transactions_miner_idx` (`miner_id`,`id`),
+  CONSTRAINT `mining_transactions_user_fk` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `mining_transactions_miner_fk` FOREIGN KEY (`miner_id`) REFERENCES `user_miners` (`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+INSERT INTO `mining_levels` (`name`,`description`,`power_watts`,`price`,`hourly_earning`,`battery_hours`,`battery_price`,`sort_order`) VALUES
+('Starter Miner','Entry equipment for learning the mining workspace.',100,25.00,0.0100,12,2.00,1),
+('Growth Miner','Mid-tier equipment with higher wattage and hourly accrual.',500,100.00,0.0500,24,8.00,2),
+('Pro Miner','High-power equipment with the highest hourly accrual.',1000,250.00,0.1000,48,20.00,3);
+
+CREATE TABLE `crypto_conversions` (
+  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `user_id` int(10) UNSIGNED NOT NULL,
+  `direction` enum('buy','sell') NOT NULL,
+  `asset` varchar(16) NOT NULL,
+  `source_amount` decimal(28,8) NOT NULL,
+  `received_amount` decimal(28,8) NOT NULL,
+  `price_usd` decimal(28,8) NOT NULL,
+  `price_source` varchar(50) NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`), KEY `crypto_conversions_user_idx` (`user_id`,`id`),
+  CONSTRAINT `crypto_conversions_user_fk` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 --
 -- Dumping data for table `notifications`
 --
@@ -308,6 +400,7 @@ CREATE TABLE `users` (
   `profit_balance` decimal(24,2) NOT NULL DEFAULT 0.00,
   `investment_balance` decimal(24,2) NOT NULL DEFAULT 0.00,
   `currency_symbol` varchar(8) NOT NULL DEFAULT '$',
+  `mining_balance` decimal(24,2) NOT NULL DEFAULT 0.00,
   `withdraw_hold` decimal(24,2) NOT NULL DEFAULT 0.00,
   `pin_hash` varchar(255) DEFAULT NULL,
   `account_type` varchar(50) NOT NULL DEFAULT 'individual',

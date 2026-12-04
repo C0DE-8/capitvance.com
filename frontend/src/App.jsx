@@ -30,35 +30,35 @@ function RouteEffects() {
     window.scrollTo(0, 0);
     const pages = {
       "/": [
-        "A little vision. A bigger future.",
-        "Explore digital assets, thoughtfully designed investment plans, and a clearer view of your financial future.",
+        "Markets in motion.",
+        "A clearer view of your digital asset account, markets, and portfolio activity.",
       ],
-      "/login": ["Sign in", "Sign in to your Valthera Investments portfolio."],
+      "/login": ["Sign in", "Sign in to your Capitvance account."],
       "/register": [
         "Create your account",
-        "Start your Valthera Investments journey with a clear view of your portfolio.",
+        "Create your Capitvance account and explore your portfolio workspace.",
       ],
     };
     const fallback =
       pathname.split("/").filter(Boolean).pop()?.replaceAll("-", " ") ||
-      "Valthera Investments";
+      "Capitvance";
     const [label, description] = pages[pathname] || [
       fallback,
-      "Manage your Valthera Investments portfolio, digital assets, and investment plans in one place.",
+      "Manage your Capitvance account, digital assets, and portfolio activity.",
     ];
-    document.title = `${label} | Valthera Investments`;
+    document.title = `${label} | Capitvance`;
     document
       .querySelector('meta[name="description"]')
       ?.setAttribute("content", description);
     document
       .querySelector('meta[property="og:title"]')
-      ?.setAttribute("content", `${label} | Valthera Investments`);
+      ?.setAttribute("content", `${label} | Capitvance`);
     document
       .querySelector('meta[property="og:description"]')
       ?.setAttribute("content", description);
     document
       .querySelector('meta[name="twitter:title"]')
-      ?.setAttribute("content", `${label} | Valthera Investments`);
+      ?.setAttribute("content", `${label} | Capitvance`);
     document
       .querySelector('meta[name="twitter:description"]')
       ?.setAttribute("content", description);

@@ -35,21 +35,21 @@ export default function Auth({ register = false }) {
       <aside>
         <Brand />
         <div>
-          <span>YOUR NEXT CHAPTER</span>
+          <span>CAPITVANCE · DIGITAL ASSET PLATFORM</span>
           <h1>
-            A little vision.
-            <br />A bigger <em>future.</em>
+            Markets in
+            <br /><em>motion.</em>
           </h1>
           <p>
-            One space for your investments.
-            <br />A clearer perspective on what’s next.
+            Your portfolio, markets, and account tools.
+            <br />One clear workspace for what’s next.
           </p>
           <div className={s.art}>
             <FiArrowUpRight />
           </div>
         </div>
         <small>
-          <FiShield /> Built around your next move.
+          <FiShield /> See the whole picture.
         </small>
       </aside>
       <main>
@@ -60,7 +60,7 @@ export default function Auth({ register = false }) {
           <span className={s.eyebrow}>
             {register ? "LET’S GET YOU STARTED" : "GOOD TO SEE YOU AGAIN"}
           </span>
-          <h2>{register ? "Make room for your future." : "Welcome back."}</h2>
+          <h2>{register ? "Start with a clear view." : "Welcome back."}</h2>
           <p>
             {register
               ? "Create your account to explore the possibilities."
@@ -185,7 +185,7 @@ export default function Auth({ register = false }) {
           <p className={s.switch}>
             {register
               ? "Already have an account?"
-              : "New to Valthera Investments?"}{" "}
+              : "New to Capitvance?"}{" "}
             <Link to={register ? "/login" : "/register"}>
               {register ? "Sign in" : "Create an account"}
             </Link>

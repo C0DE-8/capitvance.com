@@ -118,7 +118,7 @@ export default function AppLayout({ preview = false, admin = false }) {
               : preview
                 ? "Platform preview"
                 : "Investment workspace"}
-            <span className={s.avatar}>{preview ? "P" : "VI"}</span>
+          <span className={s.avatar}>{preview ? "P" : "C"}</span>
           </div>
         </header>
         {preview && (
@@ -134,7 +134,7 @@ export default function AppLayout({ preview = false, admin = false }) {
           <Outlet />
         </main>
         <footer className={s.footer}>
-          © {new Date().getFullYear()} Valthera Investments{" "}
+          © {new Date().getFullYear()} Capitvance{" "}
           <span>Investing involves risk. Returns are not guaranteed.</span>
           <NavLink to="/terms">Terms &amp; investment policy</NavLink>
         </footer>
