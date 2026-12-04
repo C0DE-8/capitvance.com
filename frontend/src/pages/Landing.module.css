@@ -95,6 +95,13 @@
   font-weight: 400;
   font-style: italic;
 }
+.typedHeadline { display:inline-block; min-height:1em; animation:headlineIn .55s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes headlineIn { from { opacity:0; transform:translateY(18px); filter:blur(8px); } to { opacity:1; transform:none; filter:blur(0); } }
+.coinOrbit { position:absolute; width:520px; height:520px; border:1px solid #54e4ce25; border-radius:50%; animation:coinTurn 24s linear infinite; pointer-events:none; }
+.coinOrbit span { position:absolute; display:grid; place-items:center; width:40px; height:40px; border:1px solid #c8ff7250; border-radius:50%; background:linear-gradient(145deg,#c8ff7226,#54e4ce10); color:var(--mint); font:15px var(--mono); box-shadow:0 0 30px #54e4ce20; }
+.coinOrbit span:nth-child(1) { top:8%; left:18%; }.coinOrbit span:nth-child(2) { right:4%; top:56%; }.coinOrbit span:nth-child(3) { left:32%; bottom:-4%; }
+@keyframes coinTurn { to { transform:rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .typedHeadline,.coinOrbit { animation:none; } }
 .heroCopy > p {
   font-size: 16px;
   max-width: 430px;

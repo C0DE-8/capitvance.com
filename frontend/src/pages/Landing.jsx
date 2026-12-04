@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   FiArrowUpRight,
@@ -31,6 +31,13 @@ export default function Landing() {
   const [menu, setMenu] = useState(false);
   const [motionPaused, setMotionPaused] = useState(false);
   const [ready, setReady] = useState(false);
+  const [headlineIndex, setHeadlineIndex] = useState(0);
+  const headlines = ["whole market.", "clearer signals.", "every position.", "your portfolio.", "what comes next."];
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const timer = window.setInterval(() => setHeadlineIndex((value) => (value + 1) % headlines.length), 4200);
+    return () => window.clearInterval(timer);
+  }, []);
   return (
     <>
       {!ready && <SitePreloader onReady={setReady} />}
@@ -92,7 +99,7 @@ export default function Landing() {
               </div>
               <h1>
                 See the
-                <br /><span>whole</span> market.
+                <br /><span key={headlineIndex} className={s.typedHeadline}>{headlines[headlineIndex]}</span>
               </h1>
               <p>
                 Markets move fast. Your workspace should make every balance,
@@ -118,6 +125,7 @@ export default function Landing() {
                 <span className={s.orbitTrail} />
               </div>
               <div className={s.grid} aria-hidden="true" />
+              <div className={s.coinOrbit} aria-hidden="true"><span>₿</span><span>Ξ</span><span>◎</span></div>
               <button
                 type="button"
                 className={s.motionToggle}

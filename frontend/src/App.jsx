@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import {
   BrowserRouter,
   Routes,
@@ -85,10 +85,23 @@ function ProtectedAdmin() {
     <Navigate to="/auth/admin/login" replace />
   );
 }
+function SeasonalSnow() {
+  const [enabled, setEnabled] = useState(false);
+  useEffect(() => {
+    let active = true;
+    fetch(`${import.meta.env.VITE_ADMIN_API_URL || "/api/admin"}/site-effects/public`)
+      .then((response) => response.ok ? response.json() : null)
+      .then((result) => { if (active) setEnabled(Boolean(result?.snow)); })
+      .catch(() => {});
+    return () => { active = false; };
+  }, []);
+  return enabled && !window.matchMedia("(prefers-reduced-motion: reduce)").matches ? <div className="seasonalSnow" aria-hidden="true" /> : null;
+}
 export default function App() {
   return (
     <BrowserRouter>
       <RouteEffects />
+      <SeasonalSnow />
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/login" element={<Auth key="login" />} />
@@ -134,6 +147,10 @@ export default function App() {
           <Route
             path="profile"
             element={<AdminWorkspace key="profile" section="profile" />}
+          />
+          <Route
+            path="site-effects"
+            element={<AdminWorkspace key="site-effects" section="site-effects" />}
           />
         </Route>
         <Route path="*" element={<NotFound />} />

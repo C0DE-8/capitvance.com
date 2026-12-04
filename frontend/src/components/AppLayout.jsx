@@ -15,6 +15,7 @@ import {
   FiArrowUpRight,
   FiTrendingUp,
   FiCpu,
+  FiCloudSnow,
 } from "react-icons/fi";
 import { Brand, Button } from "./UI";
 import { session } from "../api/client";
@@ -39,6 +40,7 @@ const adminLinks = [
   ["/admin/approvals", "Review requests", FiCreditCard],
   ["/admin/activity", "Activity logs", FiActivity],
   ["/admin/profile", "Admin profile", FiUser],
+  ["/admin/site-effects", "Site effects", FiCloudSnow],
 ];
 export default function AppLayout({ preview = false, admin = false }) {
   const [open, setOpen] = useState(false);

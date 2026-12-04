@@ -29,6 +29,8 @@ export default function AdminWorkspace({ section }) {
     <MiningAdmin />
   ) : section === "profile" ? (
     <AdminProfile />
+  ) : section === "site-effects" ? (
+    <SiteEffects />
   ) : section === "wallet-addresses" ? (
     <WalletAddresses />
   ) : section === "approvals" ? (
@@ -38,6 +40,27 @@ export default function AdminWorkspace({ section }) {
   ) : (
     <Overview />
   );
+}
+function SiteEffects() {
+  const effects = useApi("/site-effects", adminApi);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+  async function save(snow) {
+    setBusy(true); setError(""); setMessage("");
+    try { const result = await adminApi.patch("/site-effects", { snow }); setMessage(result.message); effects.reload(); }
+    catch (err) { setError(err.message); }
+    finally { setBusy(false); }
+  }
+  return <>
+    <Heading eyebrow="SITE EXPERIENCE" title="Seasonal effects.">Control the optional holiday snowfall shown on the public homepage.</Heading>
+    <Status {...effects} retry={effects.reload} variant="panel" skeletonCount={1} />
+    {effects.data && <section className={s.panel}>
+      <div className={s.panelIntro}><span className={s.profileBadge}>❄</span><div><h3>Homepage snowfall</h3><p>Subtle snow over the public site. Visitors who prefer reduced motion won’t see animated flakes.</p></div></div>
+      <div className={s.walletActions}><Button type="button" disabled={busy || effects.data.snow} onClick={() => save(true)}>Turn snow on</Button><Button type="button" secondary disabled={busy || !effects.data.snow} onClick={() => save(false)}>Turn snow off</Button><strong>{effects.data.snow ? "Enabled" : "Off"}</strong></div>
+      {error && <p className={s.formError} role="alert">{error}</p>}{message && <p className={s.formSuccess} role="status">{message}</p>}
+    </section>}
+  </>;
 }
 function AdminProfile() {
   const profile = useApi("/me", adminApi);

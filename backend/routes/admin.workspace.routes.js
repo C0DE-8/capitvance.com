@@ -19,6 +19,17 @@ router.get("/me", auth, adminOnly, async (req, res) => {
     res.status(500).json({ message: "Unable to load admin profile" });
   }
 });
+router.get("/site-effects/public", async (_req, res) => {
+  try {
+    await ensurePlatformSettings(db);
+    const [rows] = await db.query("SELECT setting_value FROM platform_settings WHERE setting_key='holiday_snow'");
+    res.set("Cache-Control", "public, max-age=60");
+    res.json({ snow: rows[0]?.setting_value === "1" });
+  } catch (error) {
+    console.error("[site-effects.public] failed:", error);
+    res.json({ snow: false });
+  }
+});
 router.get("/overview", auth, adminOnly, async (req, res) => {
   try {
     const [rows] = await db.query(
@@ -35,6 +46,28 @@ router.get("/withdrawal-pin-settings", auth, adminOnly, async (req, res) => {
   } catch (error) {
     console.error("[admin.withdrawal-pin-settings.get] failed:", error);
     res.status(500).json({ message: "Unable to load withdrawal PIN settings" });
+  }
+});
+router.get("/site-effects", auth, adminOnly, async (_req, res) => {
+  try {
+    await ensurePlatformSettings(db);
+    const [rows] = await db.query("SELECT setting_value FROM platform_settings WHERE setting_key='holiday_snow'");
+    res.json({ snow: rows[0]?.setting_value === "1" });
+  } catch (error) {
+    console.error("[admin.site-effects.get] failed:", error);
+    res.status(500).json({ message: "Unable to load site effects" });
+  }
+});
+router.patch("/site-effects", auth, adminOnly, async (req, res) => {
+  const snow = req.body.snow;
+  if (typeof snow !== "boolean") return res.status(400).json({ message: "Select whether holiday snowfall is on or off." });
+  try {
+    await ensurePlatformSettings(db);
+    await db.query("INSERT INTO platform_settings (setting_key,setting_value,updated_by) VALUES ('holiday_snow',?,?) ON DUPLICATE KEY UPDATE setting_value=VALUES(setting_value),updated_by=VALUES(updated_by)", [snow ? "1" : "0", req.user.id]);
+    res.json({ message: `Holiday snowfall ${snow ? "enabled" : "disabled"}`, snow });
+  } catch (error) {
+    console.error("[admin.site-effects.update] failed:", error);
+    res.status(500).json({ message: "Unable to update site effects" });
   }
 });
 router.patch("/withdrawal-pin-settings", auth, adminOnly, async (req, res) => {
