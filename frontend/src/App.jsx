@@ -23,6 +23,7 @@ import CopyTrading from "./pages/CopyTrading";
 import Settings from "./pages/Settings";
 import NotFound from "./pages/NotFound";
 import Policy from "./pages/Policy";
+import ContactWidget from "./components/ContactWidget";
 function RouteEffects() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -102,6 +103,7 @@ export default function App() {
     <BrowserRouter>
       <RouteEffects />
       <SeasonalSnow />
+      <ContactWidget />
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/login" element={<Auth key="login" />} />
