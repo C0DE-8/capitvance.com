@@ -709,24 +709,38 @@ router.post("/wallet-addresses", auth, adminOnly, upload.single("qr"), async (re
     }
 
     const qr_filename = req.file ? req.file.filename : null;
+    const [existingRows] = await pool.query(
+      `SELECT id, qr_filename FROM wallet_addresses WHERE asset = ? LIMIT 1`,
+      [asset]
+    );
 
-    // if you set UNIQUE(asset), this will prevent duplicates
     const [r] = await pool.query(
       `
       INSERT INTO wallet_addresses (asset, address, qr_filename, created_at, updated_at)
       VALUES (?, ?, ?, NOW(), NOW())
+      ON DUPLICATE KEY UPDATE
+        id = LAST_INSERT_ID(id),
+        address = VALUES(address),
+        qr_filename = COALESCE(VALUES(qr_filename), qr_filename),
+        updated_at = NOW()
       `,
       [asset, address, qr_filename]
     );
 
-    const qr_path = qr_filename ? `/uploads/wallets/${qr_filename}` : null;
+    const [savedRows] = await pool.query(
+      `SELECT id, asset, address, qr_filename, created_at, updated_at FROM wallet_addresses WHERE id = ? LIMIT 1`,
+      [r.insertId]
+    );
+    const saved = savedRows[0];
+    if (qr_filename && existingRows[0]?.qr_filename) {
+      fs.unlink(path.join(UPLOAD_DIR, existingRows[0].qr_filename), () => {});
+    }
+    const qr_path = saved.qr_filename ? `/uploads/wallets/${saved.qr_filename}` : null;
 
     return res.json({
-      message: "Wallet address created",
+      message: "Wallet address saved",
       wallet: {
-        id: r.insertId,
-        asset,
-        address,
+        ...saved,
         qr_path,
         qr_url: qr_path ? fileUrl(req, qr_path) : null,
       },

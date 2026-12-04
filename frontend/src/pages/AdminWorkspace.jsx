@@ -221,6 +221,7 @@ function WalletAddresses() {
         </section>
         <section className={s.panel}>
           <h3>{editing ? `Edit ${editing.asset} address` : "Add wallet address"}</h3>
+          <p className={s.settingsHint}>Saving an asset that already has a wallet address updates that entry, including BTC.</p>
           <form className={s.walletForm} onSubmit={submit}>
             <Field label="Asset" name="asset" as="select" assetIcons defaultValue={editing?.asset || "BTC"} required>
               {assets.map((asset) => <option key={asset}>{asset}</option>)}
