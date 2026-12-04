@@ -1,3 +1,6 @@
+.balanceTools { display:flex; align-items:center; gap:10px; }
+.balanceTools button { display:grid; place-items:center; width:30px; height:30px; border:1px solid var(--line); border-radius:50%; color:var(--muted); background:#ffffff05; cursor:pointer; }
+.balanceTools button:hover { color:var(--mint); border-color:#54e4ce55; }
 .stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -319,3 +322,6 @@
     grid-column: 1/-1;
   }
 }
+.balanceTools { display:flex; align-items:center; gap:10px; }
+.balanceTools button { display:grid; place-items:center; width:30px; height:30px; border:1px solid var(--line); border-radius:50%; color:var(--muted); background:#ffffff05; cursor:pointer; }
+.balanceTools button:hover { color:var(--mint); border-color:#54e4ce55; }

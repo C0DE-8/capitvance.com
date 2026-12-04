@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { FiArrowDownLeft, FiTrendingUp } from "react-icons/fi";
+import { FiArrowDownLeft, FiTrendingUp, FiActivity, FiArrowUpRight } from "react-icons/fi";
 import s from "./DemoActivityToast.module.css";
 
 const names = [
@@ -29,6 +29,12 @@ const formatAmount = (amount) =>
 export default function DemoActivityToast() {
   const [activity, setActivity] = useState(firstActivity);
   const [phase, setPhase] = useState("out");
+  const [marketIndex, setMarketIndex] = useState(0);
+  const marketSlides = [
+    { symbol: "BTC / USDT", title: "Bitcoin market", value: "Market pulse", note: "Price movement across the day" },
+    { symbol: "ETH / USDT", title: "Ethereum market", value: "Network watch", note: "Ethereum in your market view" },
+    { symbol: "PORTFOLIO", title: "Account overview", value: "Portfolio view", note: "Balances and activity together" },
+  ];
 
   useEffect(() => {
     let swapTimer;
@@ -40,27 +46,35 @@ export default function DemoActivityToast() {
         setPhase("in");
       }, 2400);
     }, 10000);
+    const marketTimer = window.setInterval(() => setMarketIndex((index) => (index + 1) % marketSlides.length), 5200);
     return () => {
       window.clearTimeout(openingTimer);
       window.clearInterval(cycleTimer);
+      window.clearInterval(marketTimer);
       window.clearTimeout(swapTimer);
     };
   }, []);
 
   const isWithdrawal = activity.action === "withdrew";
+  const market = marketSlides[marketIndex];
 
   return (
     <aside className={s.toast} data-phase={phase} aria-label="Demo activity">
       <div className={s.icon} aria-hidden="true">
         {isWithdrawal ? <FiArrowDownLeft /> : <FiTrendingUp />}
       </div>
-      <div className={s.copy} aria-live="polite" aria-atomic="true">
+      <div className={`${s.copy} ${s.activityCopy}`} aria-live="polite" aria-atomic="true">
         <span>ACTIVITY</span>
         <p>
           <strong>{activity.name}</strong> {activity.action}{" "}
           <b>{formatAmount(activity.amount)}</b>
         </p>
         <small>live transaction</small>
+      </div>
+      <div className={s.slideRule} aria-hidden="true"><i style={{ left: `${marketIndex * 33.333}%` }} /></div>
+      <div className={s.marketSlide} key={marketIndex} aria-live="polite">
+        <div className={s.marketIcon}><FiActivity /></div>
+        <div className={s.marketCopy}><span>{market.symbol} <FiArrowUpRight /></span><strong>{market.title}</strong><small>{market.note}</small></div>
       </div>
     </aside>
   );

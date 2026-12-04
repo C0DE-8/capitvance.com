@@ -1,9 +1,10 @@
 import { useEffect, useId, useState } from "react";
 import { FiArrowUpRight, FiArrowDownRight, FiRefreshCw } from "react-icons/fi";
-import { SiBitcoin } from "react-icons/si";
+import { SiBitcoin, SiEthereum } from "react-icons/si";
 import { getMarket } from "../api/tradingView";
 import s from "./HeroMarketCard.module.css";
-export default function HeroMarketCard() {
+export default function HeroMarketCard({ asset = "BTC" }) {
+  const isEth = asset === "ETH";
   const [quote, setQuote] = useState(null),
     [error, setError] = useState(false),
     [attempt, setAttempt] = useState(0);
@@ -16,7 +17,7 @@ export default function HeroMarketCard() {
       if (busy || document.hidden) return;
       busy = true;
       try {
-        const data = await getMarket("BTC", controller.signal);
+        const data = await getMarket(asset, controller.signal);
         if (active) {
           setQuote((previous) => ({
             data,
@@ -41,7 +42,7 @@ export default function HeroMarketCard() {
       controller.abort();
       document.removeEventListener("visibilitychange", refresh);
     };
-  }, [attempt]);
+  }, [attempt, asset]);
   const data = quote?.data,
     stale = error || data?.stale;
   const prices = data?.candles.map((c) => c.close) || [];
@@ -65,22 +66,22 @@ export default function HeroMarketCard() {
     <div className={s.card}>
       <div className={s.top}>
         <span>
-          <SiBitcoin />
-          Bitcoin market
+          {isEth ? <SiEthereum /> : <SiBitcoin />}
+          {isEth ? "Ethereum market" : "Bitcoin market"}
         </span>
         <span className={`${s.live} ${stale ? s.stale : ""}`}>
           <i />
-          {stale ? "LAST UPDATE" : data ? "LIVE BTC" : "CONNECTING"}
+          {stale ? "LAST UPDATE" : data ? `LIVE ${asset}` : "CONNECTING"}
         </span>
       </div>
       <div className={s.label}>
-        Bitcoin price <span>BTC / USDT</span>
+        {isEth ? "Ethereum price" : "Bitcoin price"} <span>{asset} / USDT</span>
       </div>
       {data ? (
         <>
           <div
             className={s.balance}
-            aria-label={`Bitcoin price ${data.price.toFixed(2)} USDT`}
+            aria-label={`${isEth ? "Ethereum" : "Bitcoin"} price ${data.price.toFixed(2)} USDT`}
           >
             <span
               key={data.price}
@@ -106,7 +107,7 @@ export default function HeroMarketCard() {
             className={s.chart}
             viewBox="0 0 600 190"
             role="img"
-            aria-label="Bitcoin price over the past day"
+            aria-label={`${isEth ? "Ethereum" : "Bitcoin"} price over the past day`}
           >
             <defs>
               <linearGradient id={gradient} x1="0" y1="0" x2="0" y2="1">
@@ -154,11 +155,11 @@ export default function HeroMarketCard() {
         </>
       ) : (
         <div className={s.placeholder} role="status">
-          <SiBitcoin />
+          {isEth ? <SiEthereum /> : <SiBitcoin />}
           <span>
             {error
-              ? "Bitcoin quote is temporarily unavailable"
-              : "Fetching the latest Bitcoin price…"}
+              ? `${isEth ? "Ethereum" : "Bitcoin"} quote is temporarily unavailable`
+              : `Fetching the latest ${isEth ? "Ethereum" : "Bitcoin"} price…`}
           </span>
         </div>
       )}

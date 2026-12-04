@@ -3,7 +3,7 @@ import WalletConvert from "../components/WalletConvert";
 import { assets } from "../constants/assets";
 import { money } from "../utils/format";
 import { useState } from "react";
-import { FiCopy, FiArrowDownLeft, FiArrowUpRight, FiHelpCircle, FiRepeat } from "react-icons/fi";
+import { FiCopy, FiArrowDownLeft, FiArrowUpRight, FiHelpCircle, FiRepeat, FiEye, FiEyeOff } from "react-icons/fi";
 import { useApi } from "../hooks/useApi";
 import { Heading, Status, Empty, Field, Button } from "../components/UI";
 import ActionForm from "../components/ActionForm";
@@ -15,7 +15,8 @@ export default function Wallet() {
     [asset, setAsset] = useState(""),
     [method, setMethod] = useState("crypto"),
     [copied, setCopied] = useState(""),
-    [showPinInfo, setShowPinInfo] = useState(false);
+    [showPinInfo, setShowPinInfo] = useState(false),
+    [balancesVisible, setBalancesVisible] = useState(true);
   const wallets = useApi("/wallet-addresses"),
     balance = useApi("/balances"),
     deposits = useApi("/deposits"),
@@ -50,14 +51,15 @@ export default function Wallet() {
         <Status {...balance} retry={balance.reload} variant="panel" skeletonCount={1} />
         {balance.data && (
           <h2>
-            {money(
+            <button type="button" className={s.balanceVisibility} onClick={() => setBalancesVisible((value) => !value)} aria-label={balancesVisible ? "Hide balances" : "Show balances"} aria-pressed={!balancesVisible}>{balancesVisible ? <FiEyeOff /> : <FiEye />}</button>
+            {balancesVisible ? money(
               Math.max(
                 0,
                 Number(balance.data.balances.main_balance) -
                   Number(balance.data.balances.withdraw_hold || 0),
               ),
               currencySymbol,
-            )}{" "}
+            ) : `${currencySymbol}••••••`}{" "}
             <small>{currencySymbol}</small>
           </h2>
         )}
@@ -70,19 +72,19 @@ export default function Wallet() {
         <div className={s.totals}>
           <div>
             <span>Profit balance · {currencySymbol}</span>
-            <strong>{money(balance.data.balances.profit_balance, currencySymbol)}</strong>
+            <strong>{balancesVisible ? money(balance.data.balances.profit_balance, currencySymbol) : `${currencySymbol}••••••`}</strong>
           </div>
             <div>
               <span>Investment balance · {currencySymbol}</span>
-              <strong>{money(balance.data.balances.investment_balance, currencySymbol)}</strong>
+              <strong>{balancesVisible ? money(balance.data.balances.investment_balance, currencySymbol) : `${currencySymbol}••••••`}</strong>
             </div>
             <div>
               <span>Mining balance · {currencySymbol}</span>
-              <strong>{money(balance.data.balances.mining_balance || 0, currencySymbol)}</strong>
+              <strong>{balancesVisible ? money(balance.data.balances.mining_balance || 0, currencySymbol) : `${currencySymbol}••••••`}</strong>
             </div>
           <div>
             <span>Reserved for withdrawals · {currencySymbol}</span>
-            <strong>{money(balance.data.balances.withdraw_hold || 0, currencySymbol)}</strong>
+            <strong>{balancesVisible ? money(balance.data.balances.withdraw_hold || 0, currencySymbol) : `${currencySymbol}••••••`}</strong>
           </div>
         </div>
       )}

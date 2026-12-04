@@ -154,7 +154,7 @@ export default function Landing() {
                 <SiBitcoin />
               </div>
               <div className={s.portfolio}>
-                <HeroMarketCard />
+                <div className={s.marketPair}><HeroMarketCard asset="BTC" /><HeroMarketCard asset="ETH" /></div>
               </div>
               <div className={s.ufoCard} aria-label="Capitvance orbital trading signal illustration">
                 <svg viewBox="0 0 220 190" role="img" aria-label="A luminous trading saucer projecting a market signal">
@@ -198,7 +198,7 @@ export default function Landing() {
                   <br />Less guesswork.
                 </h2>
               </div>
-              <p>Account controls, wallet activity, and portfolio records.</p>
+              <p>Explore the controls available in your account.</p>
             </div>
             <div className={s.confidenceCards}>
               <article>

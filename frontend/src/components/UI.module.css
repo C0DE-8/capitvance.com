@@ -226,6 +226,10 @@
 .field input[type="file"] {
   font-size: 12px;
 }
+.passwordControl { position:relative; display:flex; align-items:center; }
+.passwordControl input { padding-right:48px; }
+.reveal { position:absolute; right:5px; top:50%; transform:translateY(-50%); width:36px; height:36px; display:grid; place-items:center; border:0; border-radius:8px; color:var(--muted); background:transparent; cursor:pointer; }
+.reveal:hover { color:var(--mint); background:#54e4ce12; }
 .arrowLink {
   color: var(--mint);
   font-size: 12px;

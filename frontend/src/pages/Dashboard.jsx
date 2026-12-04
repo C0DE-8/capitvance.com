@@ -1,5 +1,8 @@
 import { money } from "../utils/format";
 import {
+  useState,
+} from "react";
+import {
   FiArrowUpRight,
   FiArrowDownLeft,
   FiLayers,
@@ -7,6 +10,8 @@ import {
   FiTrendingUp,
   FiShield,
   FiArrowRight,
+  FiEye,
+  FiEyeOff,
 } from "react-icons/fi";
 import { Link } from "react-router-dom";
 import { useApi } from "../hooks/useApi";
@@ -68,7 +73,9 @@ function DashboardSkeleton() {
   );
 }
 function Overview({ user, preview = false, investments, investmentsLoading = false, investmentsError = "", reloadInvestments }) {
+  const [balancesVisible, setBalancesVisible] = useState(true);
   const currencySymbol = user.currency_symbol || "$";
+  const displayMoney = (value) => balancesVisible ? money(value, currencySymbol) : `${currencySymbol}••••••`;
   const total =
     Number(user.main_balance || 0) +
     Number(user.profit_balance || 0) +
@@ -98,7 +105,7 @@ function Overview({ user, preview = false, investments, investmentsLoading = fal
               <span>{label}</span>
               <Icon />
             </div>
-            <h2>{money(value, currencySymbol)}</h2>
+            <h2>{displayMoney(value)}</h2>
             <span className={s.statNote}>
               {preview ? "Illustrative balance" : `Account balance · ${currencySymbol}`}
             </span>
@@ -110,9 +117,9 @@ function Overview({ user, preview = false, investments, investmentsLoading = fal
         <section className={s.panel}>
           <div className={s.panelHeading}>
             <h3>Portfolio overview</h3>
-            <span>{preview ? "ILLUSTRATIVE" : "TOTAL BALANCE"}</span>
+            <div className={s.balanceTools}><span>{preview ? "ILLUSTRATIVE" : "TOTAL BALANCE"}</span>{!preview && <button type="button" onClick={() => setBalancesVisible((value) => !value)} aria-label={balancesVisible ? "Hide balances" : "Show balances"} aria-pressed={!balancesVisible}>{balancesVisible ? <FiEyeOff /> : <FiEye />}</button>}</div>
           </div>
-          <h2 className={s.total}>{money(total, currencySymbol)}</h2>
+          <h2 className={s.total}>{displayMoney(total)}</h2>
           <p className={s.sub}>
             {preview ? (
               <>
@@ -143,7 +150,7 @@ function Overview({ user, preview = false, investments, investmentsLoading = fal
                 <div key={label}>
                   <div>
                     <span>{label}</span>
-                    <strong>{money(value, currencySymbol)}</strong>
+                    <strong>{displayMoney(value)}</strong>
                   </div>
                   <div className={s.track}>
                     <span

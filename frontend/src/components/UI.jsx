@@ -1,5 +1,5 @@
-import { useId } from "react";
-import { FiAlertCircle, FiArrowRight } from "react-icons/fi";
+import { useId, useState } from "react";
+import { FiAlertCircle, FiArrowRight, FiEye, FiEyeOff } from "react-icons/fi";
 import { Link } from "react-router-dom";
 import CustomSelect from "./CustomSelect";
 import s from "./UI.module.css";
@@ -77,6 +77,7 @@ export function Empty({ children = "Your activity will appear here." }) {
 }
 export function Field({ label, name, as, children, ...props }) {
   const fieldId = useId();
+  const [visible, setVisible] = useState(false);
   const id = props.id || `${fieldId}-control`;
   const labelId = `${fieldId}-label`;
   if (as === "select") {
@@ -95,6 +96,17 @@ export function Field({ label, name, as, children, ...props }) {
     );
   }
   const Tag = as || "input";
+  if (props.type === "password") {
+    return <label className={`${s.field} ${s.passwordField}`}>
+      <span>{label}</span>
+      <span className={s.passwordControl}>
+        <input id={id} name={name} {...props} type={visible ? "text" : "password"} />
+        <button type="button" className={s.reveal} onClick={() => setVisible((value) => !value)} aria-label={visible ? "Hide password" : "Show password"} aria-pressed={visible}>
+          {visible ? <FiEyeOff aria-hidden="true" /> : <FiEye aria-hidden="true" />}
+        </button>
+      </span>
+    </label>;
+  }
   return (
     <label className={s.field}>
       <span>{label}</span>
