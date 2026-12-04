@@ -75,6 +75,10 @@ export default function Auth({ register = false }) {
                   autoComplete="name"
                   required
                 />
+                <Field label="I am a" name="user_type" as="select" defaultValue="student" required>
+                  <option value="student">Student</option>
+                  <option value="worker">Worker</option>
+                </Field>
                 <Field
                   label="Username"
                   name="username"

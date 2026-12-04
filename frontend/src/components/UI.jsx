@@ -1,5 +1,5 @@
 import { useId, useState } from "react";
-import { FiAlertCircle, FiArrowRight, FiEye, FiEyeOff } from "react-icons/fi";
+import { FiAlertCircle, FiArrowRight, FiArrowUpRight, FiEye, FiEyeOff } from "react-icons/fi";
 import { Link } from "react-router-dom";
 import CustomSelect from "./CustomSelect";
 import s from "./UI.module.css";

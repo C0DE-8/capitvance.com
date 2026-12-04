@@ -387,6 +387,7 @@ CREATE TABLE `users` (
   `zipcode` varchar(40) DEFAULT NULL,
   `country` varchar(80) DEFAULT NULL,
   `phone` varchar(60) DEFAULT NULL,
+  `user_type` varchar(20) DEFAULT NULL,
   `email` varchar(191) NOT NULL,
   `password_hash` varchar(255) NOT NULL,
   `role` varchar(30) NOT NULL DEFAULT 'user',

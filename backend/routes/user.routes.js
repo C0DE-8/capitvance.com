@@ -265,11 +265,11 @@ async function insertRegisteredUser(user) {
         name, email, password, username, phone_number, address,
         occupation, date_of_birth, nationality, account_type, base_currency,
         is_verified, isAdmin,
-        full_name, password_hash, role, city, zipcode, country, phone,
+        full_name, password_hash, role, city, zipcode, country, phone, user_type,
         main_balance, profit_balance, investment_balance, created_at
       )
       VALUES
-      (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 0, ?, ?, 'user', ?, ?, ?, ?, 0, 0, 0, NOW())
+      (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 0, ?, ?, 'user', ?, ?, ?, ?, ?, 0, 0, 0, NOW())
       `,
       [
         legacyProfileId,
@@ -293,6 +293,7 @@ async function insertRegisteredUser(user) {
         user.zipcode,
         user.country,
         user.phone,
+        user.user_type,
       ]
     );
     return result;
@@ -304,8 +305,8 @@ async function insertRegisteredUser(user) {
     const [result] = await pool.query(
       `
       INSERT INTO users
-      (full_name, username, address, city, zipcode, country, phone, email, password_hash, role, is_verified, created_at)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'user', 0, NOW())
+      (full_name, username, address, city, zipcode, country, phone, user_type, email, password_hash, role, is_verified, created_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'user', 0, NOW())
       `,
       [
         user.full_name,
@@ -315,6 +316,7 @@ async function insertRegisteredUser(user) {
         user.zipcode,
         user.country,
         user.phone,
+        user.user_type,
         user.email,
         user.password_hash,
       ]
@@ -367,6 +369,7 @@ router.post("/register", async (req, res) => {
       zipcode,
       country,
       phone,
+      user_type,
       email,
       password,
     } = req.body || {};
@@ -379,6 +382,10 @@ router.post("/register", async (req, res) => {
 
     if (!full_name || !username || !address || !city || !country || !phone || !cleanEmail || !password) {
       return res.status(400).json({ message: "All required fields must be filled" });
+    }
+    const cleanUserType = String(user_type || "").trim().toLowerCase();
+    if (!["worker", "student"].includes(cleanUserType)) {
+      return res.status(400).json({ message: "Choose whether you are a worker or student." });
     }
 
     const [exists] = await pool.query("SELECT id FROM users WHERE email = ? LIMIT 1", [cleanEmail]);
@@ -394,6 +401,7 @@ router.post("/register", async (req, res) => {
       zipcode: zipcode ? String(zipcode).trim() : null,
       country: String(country).trim(),
       phone: String(phone).trim(),
+      user_type: cleanUserType,
       email: cleanEmail,
       password_hash: hash,
     };

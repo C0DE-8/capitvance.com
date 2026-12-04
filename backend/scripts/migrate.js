@@ -100,6 +100,7 @@ async function migrateUsers() {
   await addColumn("users", "zipcode", "VARCHAR(40) NULL");
   await addColumn("users", "country", "VARCHAR(80) NULL");
   await addColumn("users", "phone", "VARCHAR(60) NULL");
+  await addColumn("users", "user_type", "VARCHAR(20) NULL");
   await addColumn("users", "main_balance", "DECIMAL(24,2) NOT NULL DEFAULT 0.00");
   await addColumn("users", "profit_balance", "DECIMAL(24,2) NOT NULL DEFAULT 0.00");
   await addColumn("users", "investment_balance", "DECIMAL(24,2) NOT NULL DEFAULT 0.00");

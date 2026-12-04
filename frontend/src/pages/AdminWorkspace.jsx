@@ -348,7 +348,9 @@ function Overview() {
 function Investors() {
   const users = useApi("/users", adminApi),
     [search, setSearch] = useState(""),
-    [selected, setSelected] = useState(null);
+    [selected, setSelected] = useState(null),
+    [detailsId, setDetailsId] = useState(null);
+  const details = useApi(detailsId ? `/users/${detailsId}` : "/users?status=invalid", adminApi);
   const rows = (users.data?.users || []).filter((u) =>
     `${u.full_name} ${u.email} ${u.username}`
       .toLowerCase()
@@ -356,8 +358,8 @@ function Investors() {
   );
   return (
     <>
-      <Heading eyebrow="INVESTOR ACCOUNTS" title="Investors.">
-        Review account balances and manage trading indicators.
+      <Heading eyebrow="USER ACCOUNTS" title="Users.">
+        Review user profiles, account balances, and trading indicators.
       </Heading>
       <div className={s.search}>
         <Field
@@ -376,6 +378,7 @@ function Investors() {
                 <thead>
                   <tr>
                     <th>Investor</th>
+                    <th>Type</th>
                     <th>Available</th>
                     <th>Invested</th>
                     <th>Strength</th>
@@ -390,6 +393,7 @@ function Investors() {
                         <strong>{u.full_name}</strong>
                         <small>{u.email}</small>
                       </td>
+                      <td>{u.user_type ? u.user_type[0].toUpperCase() + u.user_type.slice(1) : "—"}</td>
                       <td>{money(u.main_balance, u.currency_symbol)}</td>
                       <td>{money(u.investment_balance, u.currency_symbol)}</td>
                       <td>{Number(u.signal_strength)} / 100</td>
@@ -398,6 +402,7 @@ function Investors() {
                         <Button secondary onClick={() => setSelected(u)}>
                           Manage account
                         </Button>
+                        <Button secondary onClick={() => setDetailsId(u.id)}>Full details</Button>
                       </td>
                     </tr>
                   ))}
@@ -470,8 +475,31 @@ function Investors() {
           </ActionForm>
         </Dialog>
       )}
+      {detailsId && (
+        <Dialog title="Full user profile" onClose={() => setDetailsId(null)}>
+          <Status {...details} retry={details.reload} skeletonCount={1} />
+          {details.data?.user && <UserDetails user={details.data.user} />}
+        </Dialog>
+      )}
     </>
   );
+}
+
+function UserDetails({ user }) {
+  const rows = [
+    ["User ID", user.id], ["Full name", user.full_name], ["Username", user.username],
+    ["Email", user.email], ["Phone", user.phone], ["Type", user.user_type],
+    ["Address", [user.address, user.city, user.zipcode, user.country].filter(Boolean).join(", ")],
+    ["Account type", user.account_type], ["Account status", user.account_status],
+    ["Verified", Number(user.is_verified) ? "Yes" : "No"], ["Registered", user.created_at],
+    ["Main balance", user.main_balance], ["Profit balance", user.profit_balance],
+    ["Investment balance", user.investment_balance], ["Trading status", user.trading_status],
+    ["Copy trading", user.copy_trading_status], ["Signal strength", user.signal_strength],
+    ["Trade progress", user.trade_progress],
+  ];
+  return <dl className={s.userDetails}>{rows.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value ?? "—"}</dd></div>)}
+    <div><dt>Crypto balances</dt><dd>{Object.entries(user.crypto_balances || {}).map(([asset, value]) => `${asset}: ${value}`).join(" · ") || "—"}</dd></div>
+  </dl>;
 }
 
 function InvestmentPlans() {
